@@ -78,22 +78,23 @@
 <body>
         <center>
             
-        <img src="{{ public_path() }}/img/habibiotravel.jpeg" alt="" width="100" />
+        <!--<img src="{{ public_path() }}/img/habibiotravel.jpeg" alt="" width="100" />-->
+        <img src="https://new.jastiphabibi.id/img/habibiotravel.jpeg" alt="" width="70" />
         </center>
 
         <table class="table table-bordered table-hover" id="table-order">
             
-            <thead>
-                <tr><th colspan='2' style="text-align:center;">Invoice</th></tr>
-            </thead>
+            <!--<thead>-->
+            <!--    <tr><th colspan='2' style="text-align:center;">Invoice</th></tr>-->
+            <!--</thead>-->
                            
             <tbody>
 
-                <tr><td>Resi</td>
-                    <td align="center"><img src="data:image/png;base64, {!! $qr !!}" style="margin-top:10px;">
+                <tr>
+                    <td align="center" colspan="2"><img src="data:image/png;base64, {!! $qr !!}" style="margin-top:7px;">
                         <br>
                         {{ $order->no_resi }}</td></tr>
-                <tr><td>Customer</td><td><strong>{{ $order->customer->name }}</strong><br/>{{ $order->customer->phone }}</td></tr>
+                <tr><td colspan="2" style="text-align:center;"><strong style="font-size:14px;">{{ $order->customer->name }}</strong><br/>{{ $order->customer->phone }}</td></tr>
                 <tr><td>Tanggal Timbang</td><td>{{ $order->date }}</td></tr>
                 <tr><td>Tujuan</td><td>{{ $order->subdivision->name }}</td></tr>
 
@@ -119,9 +120,21 @@
                 
 
                 <tr><td>Total Harga</td><td>Rp <strong>{{ number_format($order->total_fee,0) }}</strong></td></tr>
-                <tr><td>Deskripsi</td><td>{{ $order->description }}</td></tr>"
+                <tr><td colspan="2"><small style="font-size:8px; text-align:center;">Deskripsi:<br></small>{{ $order->description }}</td></tr>"
             </tbody>
         </table>
+        
+        <center>
+        <strong style="font-size:12px;">HARAP CEK PAKET ANDA SEBELUM DI BAWA!!
+        </strong><br>
+        </center>
+        <!--<hr>-->
+        <!--<center>-->
+            
+        <!--<span style="font-size:7px;">-->
+        <!--Terimakasih telah mempercayakan paket anda pada jasa kami<br> salam hormat JASTIP HABIBI-->
+        <!--</span>-->
+        <!--</center>-->
 
 </body>
 </html>

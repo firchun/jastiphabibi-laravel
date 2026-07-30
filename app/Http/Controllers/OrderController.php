@@ -1126,8 +1126,8 @@ class OrderController extends Controller
             ->with('orderFees')
             ->where('id', $id)
             ->first();
-        $qr = base64_encode(QrCode::format('svg')->size(80)->errorCorrection('H')->generate($order->no_resi));
-        $pdf = PDF::loadview('pages/order/print', ['order' => $order, 'qr' => $qr])->setPaper(array(0, 0, 160, 330));
+        $qr = base64_encode(QrCode::format('svg')->size(100)->errorCorrection('H')->generate($order->no_resi));
+        $pdf = PDF::loadview('pages/order/print', ['order' => $order, 'qr' => $qr])->setPaper(array(0, 0, 160, 370));
         // return $pdf->download('order_'.$id);
         return $pdf->stream('order_' . $id . '.pdf');
     }

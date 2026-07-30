@@ -550,7 +550,7 @@
             $.each(data['data'], function(key, val) {
                 var image = val.foto ? `<br/>
                     <div class="symbol symbol-50 symbol-lg-120">
-                        <a href="${val.foto_url || '{{ asset('img/fotos/') }}' + val.foto}" class="btn btn-sm btn-primary" target="__blank">
+                        <a href="${val.foto_url || '{{ {{ url('/') }}/img/fotos/' + val.foto}" class="btn btn-sm btn-primary" target="__blank">
                             View Image 1
                         </a>
                     </div>` : '';

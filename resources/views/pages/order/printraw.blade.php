@@ -77,7 +77,7 @@
 </head>
 <body>
         
-        <img src="{{asset('img/habibiotravel.jpeg')}}" width="150"/>
+        <img src="{{public_path('img/habibiotravel.jpeg')}}" width="150"/>
 
         <table class="table table-bordered table-hover" id="table-order">
             
@@ -91,7 +91,7 @@
                     <td align="center">{!! QrCode::size(80)->generate($order->no_resi); !!}
                         <br>
                         {{ $order->no_resi }}</td></tr>
-                <tr><td>Customer</td><td><strong>{{ $order->customer->name }}</strong><br/>{{ $order->customer->phone }}</td></tr>
+                <tr><td colspan="2"><strong>{{ $order->customer->name }}</strong><br/>{{ $order->customer->phone }}</td></tr>
                 <tr><td>Tanggal Timbang</td><td>{{ $order->date }}</td></tr>
                 <tr><td>Tujuan</td><td>{{ $order->subdivision->name }}</td></tr>
 

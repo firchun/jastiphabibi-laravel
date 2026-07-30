@@ -47,7 +47,7 @@ Route::get('customer-order/{id_customer}', [App\Http\Controllers\ResiController:
 Route::get('carton/print/{id}/', [App\Http\Controllers\CartonController::class, 'print']);
 
 Route::get('/logout', 'Auth\LoginController@getLogout');
-Auth::routes(['register'=>false,'verify'=>false]);
+Auth::routes(['register' => false, 'verify' => false]);
 
 Route::get('order/export/{carton_id}', [App\Http\Controllers\OrderController::class, 'export']);
 Route::get('order/export-by-date/{date}/{type}/{transportation_type}/{subdivision}', [App\Http\Controllers\OrderController::class, 'exportByDate']);
@@ -60,14 +60,14 @@ Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.rol
     Route::get('/', 'PagesController@index');
     Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
-     Route::get('/deleted', 'PagesController@deleted');
-    
+    Route::get('/deleted', 'PagesController@deleted');
+
     Route::get('user/datatable', [App\Http\Controllers\UserController::class, 'datatable']);
     Route::get('user/change-password', [App\Http\Controllers\UserController::class, 'password']);
-     Route::get('user/get-chart-day/{id}', [App\Http\Controllers\UserController::class, 'getChartDay']);
+    Route::get('user/get-chart-day/{id}', [App\Http\Controllers\UserController::class, 'getChartDay']);
     Route::resource('user', 'UserController');
 
-    
+
     /**
      * Transaction
      */
@@ -76,7 +76,7 @@ Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.rol
     Route::get('customer/get-bill/{transfortasi_type}/{status_done}/{order_done}', [App\Http\Controllers\CustomerController::class, 'getBill']);
     Route::get('customer/get-order-active/{id}/{transfortasi_type}/{date_start}/{date_end}/{status}', [App\Http\Controllers\CustomerController::class, 'getOrderActive']);
     Route::get('customer/bill', [App\Http\Controllers\CustomerController::class, 'bill']);
-    
+
 
     Route::get('subdivision/all', [App\Http\Controllers\SubdivisionController::class, 'getAll']);
     Route::get('subdivision/from', [App\Http\Controllers\SubdivisionController::class, 'getFrom']);
@@ -112,11 +112,11 @@ Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.rol
     Route::delete('subdivision/destroy-price/{id}', [App\Http\Controllers\SubdivisionController::class, 'destroyPrice'])->name('subdivision.destroy-price');
 
     Route::post('customer/store-api', [App\Http\Controllers\CustomerController::class, 'storeApi']);
-    
+
     Route::post('order/store-api', [App\Http\Controllers\OrderController::class, 'storeApi'])->name('order.store-api');
     Route::post('order/store-api2', [App\Http\Controllers\OrderController::class, 'storeApi'])->name('order.store-api2');
     Route::post('order/store-status', [App\Http\Controllers\OrderController::class, 'storeStatus'])->name('order.store_status');
-    
+
     Route::post('order/update-api/{id}', [App\Http\Controllers\OrderController::class, 'updateApi']);
     Route::post('order/update-status-pembayaran/{id}', [App\Http\Controllers\OrderController::class, 'updateStatusBayar']);
     Route::post('order/update-status-ambil/{id}', [App\Http\Controllers\OrderController::class, 'updateStatusAmbil']);
@@ -147,7 +147,7 @@ Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.rol
 
     Route::resource('fee', 'FeeController');
 
-    
+
     Route::get('report/carton/{date}/{transportation_type}/{carton_type}/{subdivision_id}', [App\Http\Controllers\ReportController::class, 'carton']);
     Route::get('report/carton', [App\Http\Controllers\ReportController::class, 'cartonIndex']);
     Route::get('report/order-by-date', [App\Http\Controllers\ReportController::class, 'orderByDate']);
@@ -157,7 +157,7 @@ Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.rol
     Route::get('report/jastipdatatable', [App\Http\Controllers\ReportController::class, 'jastipdatatable']);
     Route::get('report/pembayaran', [App\Http\Controllers\ReportController::class, 'pembayaranreport']);
     Route::get('report/pembayarandatatable', [App\Http\Controllers\ReportController::class, 'pembayarandatatable']);
-     //penerimaan dan pembayaran perhari
+    //penerimaan dan pembayaran perhari
     Route::get('report/penerimaan', [App\Http\Controllers\ReportController::class, 'penerimaanreport']);
     Route::get('report/kurir', [App\Http\Controllers\ReportController::class, 'kurirreport']);
 
@@ -168,27 +168,32 @@ Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.rol
     Route::get('dashboard/get-chart-day', [App\Http\Controllers\PagesController::class, 'getChartDay']);
     Route::get('dashboard/get-chart-day-operator', [App\Http\Controllers\PagesController::class, 'getChartDayOperator']);
     Route::get('dashboard/get-chart-all-operator', [App\Http\Controllers\PagesController::class, 'getChartAllOperator']);
-   
+
     /**
      * Status Barang dan Uang diterima
      */
-      Route::get('getUpdateStatus/{resi}', [App\Http\Controllers\OrderController::class, 'getUpdateStatus']);
-      // routes/web.php
+    Route::get('getUpdateStatus/{resi}', [App\Http\Controllers\OrderController::class, 'getUpdateStatus']);
+    // routes/web.php
 
-        Route::get('/hapus-drive/{tanggal_awal}/{tanggal_akhir}', 'StatusController@HapusDrive')->name('hapus.drive');
+    Route::get('/hapus-drive/{tanggal_awal}/{tanggal_akhir}', 'StatusController@HapusDrive')->name('hapus.drive');
 
-    Route::get('sistem',[App\Http\Controllers\StatusController::class, 'sistem']);
-    Route::get('total_drive',[App\Http\Controllers\StatusController::class, 'total_drive']);
-    Route::get('total-storage',[App\Http\Controllers\StatusController::class, 'totalStorage']);
-    Route::get('terimabarang',[App\Http\Controllers\StatusController::class, 'terimabarang']);
-     Route::get('terimabarang_new', [App\Http\Controllers\StatusController::class, 'terimabarang_new']);
-     Route::get('upload_drive_pembayaran', [App\Http\Controllers\StatusController::class, 'upload_drive_pembayaran']);
-     Route::get('upload_drive_input', [App\Http\Controllers\StatusController::class, 'upload_drive_input']);
-     Route::get('upload_drive_terima', [App\Http\Controllers\StatusController::class, 'upload_drive_terima']);
-      Route::post('storeUpdateStatus', [App\Http\Controllers\OrderController::class, 'storeUpdateStatus']);
-    Route::post('terimabarang/simpan',[App\Http\Controllers\StatusController::class, 'terimabarangstore'])->name('terimabarang.store');
-     Route::post('storeMultiCarton', [App\Http\Controllers\CartonController::class, 'storeMultiCarton']);
-     //proof payment
+    //opname
+    Route::get('opname', [App\Http\Controllers\OrderOpnameController::class, 'index']);
+    Route::post('opname/store', [App\Http\Controllers\OrderOpnameController::class, 'store']);
+    Route::get('opname/data', [App\Http\Controllers\OrderOpnameController::class, 'data']);
+
+    Route::get('sistem', [App\Http\Controllers\StatusController::class, 'sistem']);
+    Route::get('total_drive', [App\Http\Controllers\StatusController::class, 'total_drive']);
+    Route::get('total-storage', [App\Http\Controllers\StatusController::class, 'totalStorage']);
+    Route::get('terimabarang', [App\Http\Controllers\StatusController::class, 'terimabarang']);
+    Route::get('terimabarang_new', [App\Http\Controllers\StatusController::class, 'terimabarang_new']);
+    Route::get('upload_drive_pembayaran', [App\Http\Controllers\StatusController::class, 'upload_drive_pembayaran']);
+    Route::get('upload_drive_input', [App\Http\Controllers\StatusController::class, 'upload_drive_input']);
+    Route::get('upload_drive_terima', [App\Http\Controllers\StatusController::class, 'upload_drive_terima']);
+    Route::post('storeUpdateStatus', [App\Http\Controllers\OrderController::class, 'storeUpdateStatus']);
+    Route::post('terimabarang/simpan', [App\Http\Controllers\StatusController::class, 'terimabarangstore'])->name('terimabarang.store');
+    Route::post('storeMultiCarton', [App\Http\Controllers\CartonController::class, 'storeMultiCarton']);
+    //proof payment
     Route::get('proof_payment', [App\Http\Controllers\ProofPaymentController::class, 'index']);
     Route::post('reset/point/{customer_id}', [App\Http\Controllers\ProofPaymentController::class, 'resetPoint'])->name('reset.point');
     Route::get('points', [App\Http\Controllers\ProofPaymentController::class, 'points']);
@@ -199,15 +204,15 @@ Route::group(['middleware' => ['web', 'auth', 'prevent-back-history', 'check.rol
 
 
 
-Route::get('test-upload', function() {
+Route::get('test-upload', function () {
 
-    $path = public_path().'/img/upload.jpg';
+    $path = public_path() . '/img/upload.jpg';
     Storage::disk('google')->put('upload.jpg', File::get($path));
 
     return response()->json(['success' => true]);
 });
 
-Route::get('test-getimage', function() {
+Route::get('test-getimage', function () {
 
     $imageName = '1686751633190_1.jpg';
 
@@ -219,7 +224,6 @@ Route::get('test-getimage', function() {
         ->first();
 
     dd($file);
-
 });
 
 Route::get('/dynamic-image/{path}', 'OrderController@getImage');

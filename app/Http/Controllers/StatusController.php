@@ -685,7 +685,7 @@ class StatusController extends Controller
             // $filename= date('YmdHi').$file->getClientOriginalName();
             // $file-> move(public_path('img/fotos'), $filename);
             $milliseconds = round(microtime(true) * 1000);
-            $foto_name = $this->uploadImage2($img, $milliseconds, 'order_status');
+            $foto_name = $this->uploadImage3($img, $milliseconds, 'order_status');
 
             $status = new Orderstatus();
             $status->user_id = auth()->user()->id;
@@ -752,6 +752,44 @@ class StatusController extends Controller
 
         return $foto_name;
     }
+    public function uploadImage3($img, $milliseconds, $table)
+        {
+            $ext = '';
+        
+            // Identifikasi format gambar
+            if (strpos($img, 'data:image/jpeg;base64,') === 0) {
+                $img = str_replace('data:image/jpeg;base64,', '', $img);
+                $ext = '.jpg';
+            } elseif (strpos($img, 'data:image/png;base64,') === 0) {
+                $img = str_replace('data:image/png;base64,', '', $img);
+                $ext = '.png';
+            } else {
+                // Ekstensi default jika format tidak dikenali
+                $ext = '.jpg';
+            }
+        
+            // Ganti spasi dengan '+' untuk format Base64
+            $img = str_replace(' ', '+', $img);
+        
+            // Decode Base64 menjadi data binary
+            $img_data = base64_decode($img);
+        
+            // Penentuan nama file
+            $foto_name = $milliseconds . $ext;
+            $file = 'img/fotos/' . $foto_name;
+        
+            // Upload ke Google Drive
+            // Pastikan data yang dikirim adalah data dalam format Base64 asli
+            UploadImage::dispatch($foto_name, 'data:image/jpeg;base64,' . base64_encode($img_data), $table)
+                ->delay(now()->addSeconds(2));
+        
+            // Simpan ke server lokal
+            if (!file_put_contents($file, $img_data)) {
+                throw new \Exception('Gagal menyimpan gambar di server lokal.');
+            }
+        
+            return $foto_name;
+        }
     
     /**
      * Status

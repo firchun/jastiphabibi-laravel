@@ -37,8 +37,7 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping();
 
         // * * * * * /usr/local/bin/php /home/{account_name}/live/artisan schedule:run
-        // /opt/cpanel/ea-php74/root/usr/bin/php.cagefs' 'artisan' queue:work --stop-when-empty >>'/home/jasa6779/jastip/storage/queue.log' 2>&1
-
+      
     }
 
     /**
